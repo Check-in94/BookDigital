@@ -1,0 +1,639 @@
+/* ======== RESET & FONTES ======== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Use 'Playfair Display' para títulos e 'Poppins' para texto */
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  background-color: #f8f8f8; /* Branco Sujo / Creme */
+  color: #333; /* Cinza Escuro */
+  line-height: 1.6;
+  transition: background-color 0.4s, color 0.4s;
+  scroll-behavior: smooth;
+}
+
+/* ---------------------------------------------------- */
+/* ======== CABEÇALHO (STICKY) & NAVEGAÇÃO ======== */
+/* ---------------------------------------------------- */
+header {
+  background: #ffffff;
+  border-bottom: 2px solid #e0e0e0;
+  color: #333;
+  text-align: center;
+  padding: 1em 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+.golden-accent {
+    color: #ffd700; /* Dourado */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav li {
+  margin: 0 10px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  color: #cc9900;
+}
+
+#modoEscuroBtn {
+    background-color: #ffd700;
+    color: #333;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#modoEscuroBtn:hover {
+    background-color: #cc9900;
+}
+
+#musicPlayer {
+    width: 90%;
+    max-width: 300px;
+    margin-top: 15px;
+}
+
+/* ---------------------------------------------------- */
+/* ======== LAYOUT PRINCIPAL E SEÇÕES ======== */
+/* ---------------------------------------------------- */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.secao {
+  padding: 40px 20px;
+  margin-bottom: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.secao h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: #cc9900; /* Dourado mais escuro */
+  text-align: center;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.secao h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: #ffd700;
+    margin: 10px auto 0;
+    border-radius: 5px;
+}
+
+/* HERO SECTION (Seção de Introdução) */
+.hero-section {
+  /* Certifique-se que o caminho da sua imagem está correto: imagens/hero_bg.jpg */
+  background: url('../imagens/hero_bg.jpg') center/cover no-repeat; 
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  /* ALTURA AJUSTADA PARA FICAR MAIOR (60% da altura da tela) */
+  min-height: 60vh; 
+  display: flex;
+  /* MUDANÇA: Alinha o conteúdo na parte inferior para ver melhor os rostos do casal */
+  align-items: flex-end; 
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  /* NOVO: Adiciona um padding para o conteúdo não ficar colado na borda inferior */
+  padding-bottom: 50px; 
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Overlay escuro para destacar o texto */
+    border-radius: 12px;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.hero-content h2 {
+    font-size: 3.5rem;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.hero-content h2::after {
+    display: none;
+}
+
+.data-casamento {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffd700;
+    margin-top: 15px;
+}
+
+/* ---------------------------------------------------- */
+/* ======== GALERIA DE FOTOS E FILTROS ======== */
+/* ---------------------------------------------------- */
+.filtros-galeria {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.filtro-btn {
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    color: #333;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.filtro-btn:hover {
+    background-color: #ffead1;
+    color: #cc9900;
+}
+
+.filtro-btn.active {
+    background-color: #ffd700;
+    color: #333;
+    border-color: #cc9900;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.galeria-fotos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.foto-item {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.foto-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+}
+
+.foto-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------------------------------------------------- */
+/* ======== HISTÓRIA (CENTRALIZAÇÃO) ======== */
+/* ---------------------------------------------------- */
+.historia-section {
+    /* REMOVIDO: padding-left: 50px; para permitir a centralização */
+    border-left: 5px solid #ffd700;
+    position: relative;
+    /* NOVO: Centraliza o bloco da história na tela */
+    max-width: 800px; 
+    margin: 0 auto 30px;
+}
+
+.historia-passo {
+    margin-bottom: 30px;
+    padding: 15px;
+    /* NOVO: Adiciona padding à esquerda para compensar a borda vertical */
+    padding-left: 30px; 
+    border-left: 3px solid #f0f0f0;
+}
+
+.historia-passo h3 {
+    font-family: 'Playfair Display', serif;
+    color: #cc9900;
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+}
+
+/* ---------------------------------------------------- */
+/* ======== COMENTÁRIOS / LIVRO DE MENSAGENS ======== */
+/* ---------------------------------------------------- */
+#formComentario {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+#formComentario input[type="text"],
+#formComentario textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+#formComentario textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.btn-submit {
+    background-color: #ffd700;
+    color: #333;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s, transform 0.1s;
+}
+
+.btn-submit:hover {
+    background-color: #cc9900;
+    color: white;
+}
+
+#listaComentarios {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.comentario-item {
+    background-color: #fff0f5;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #ffb6c1;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+}
+
+.comentario-item strong {
+    color: #ff69b4;
+    display: block;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.comentario-item small {
+    display: block;
+    color: #888;
+    margin-bottom: 10px;
+    font-style: italic;
+    font-size: 0.8em;
+}
+
+.no-comments {
+    text-align: center;
+    color: #888;
+    padding: 20px;
+    font-style: italic;
+}
+
+/* Pop-up de feedback */
+.feedback-popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+    transform: translateY(20px);
+    z-index: 1000;
+}
+
+.feedback-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.feedback-popup.success {
+    background-color: #28a745;
+}
+
+.feedback-popup.error {
+    background-color: #dc3545;
+}
+
+
+/* ---------------------------------------------------- */
+/* ======== VOLTAR AO TOPO ======== */
+/* ---------------------------------------------------- */
+#backToTop {
+    display: none; 
+    position: fixed; 
+    bottom: 30px; 
+    right: 30px;
+    z-index: 99;
+    border: none;
+    outline: none;
+    background-color: #ffd700;
+    color: white;
+    cursor: pointer;
+    padding: 15px 20px;
+    border-radius: 50%;
+    font-size: 18px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+#backToTop:hover {
+    background-color: #cc9900;
+}
+
+/* ---------------------------------------------------- */
+/* ======== RODAPÉ ======== */
+/* ---------------------------------------------------- */
+footer {
+  background-color: #333;
+  color: #ccc;
+  text-align: center;
+  padding: 1.5em 0;
+  margin-top: 30px;
+}
+
+/* ---------------------------------------------------- */
+/* ======== MODO ESCURO (DARK MODE) ======== */
+/* ---------------------------------------------------- */
+body.dark {
+  background-color: #212121;
+  color: #f0f0f0;
+}
+
+body.dark header {
+  background: #333;
+  border-bottom-color: #444;
+  color: #fff;
+  box-shadow: 0 1px 8px rgba(255, 255, 255, 0.1);
+}
+
+body.dark header h1, body.dark .golden-accent {
+    color: #ffd700; 
+}
+
+body.dark nav a {
+    color: #f0f0f0;
+}
+
+body.dark nav a:hover {
+  background-color: #444;
+}
+
+body.dark .secao {
+  background-color: #333;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.05);
+}
+
+body.dark .secao h2, body.dark .historia-passo h3 {
+    color: #ffd700;
+}
+
+body.dark #musicPlayer {
+    filter: invert(1); /* Inverte as cores do player para melhor visibilidade */
+}
+
+body.dark .filtro-btn {
+    background-color: #212121;
+    color: #ffd700;
+    border-color: #ffd700;
+}
+
+body.dark .filtro-btn:hover, body.dark .filtro-btn.active {
+    background-color: #ffd700;
+    color: #212121;
+}
+
+body.dark #formComentario {
+    background-color: #2a2a2a;
+    border-color: #444;
+}
+
+body.dark .comentario-item {
+    background-color: #444;
+    border-color: #555;
+    border-left-color: #ffd700;
+}
+
+body.dark .comentario-item strong {
+    color: #ffd700;
+}
+
+body.dark #formComentario input[type="text"],
+body.dark #formComentario textarea {
+    background-color: #444;
+    color: #f0f0f0;
+    border-color: #555;
+}
+
+
+/* ---------------------------------------------------- */
+/* ======== LIGHTBOX / MODAL PARA FOTO COMPLETA ======== */
+/* ---------------------------------------------------- */
+
+/* O Container do Modal que cobre toda a tela */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Fundo escuro intenso */
+    z-index: 10000; /* Garante que fique acima de tudo */
+    display: flex; /* Para centralizar o conteúdo */
+    justify-content: center;
+    align-items: center;
+    visibility: hidden; /* Inicialmente invisível */
+    opacity: 0; /* Começa transparente */
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+}
+
+/* Classe para mostrar o Lightbox */
+.lightbox.open {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0s; /* Mostra imediatamente a transição de opacidade */
+}
+
+/* A imagem dentro do Lightbox */
+#lightboxImage {
+    display: block;
+    max-width: 90%; /* Limita a largura máxima */
+    max-height: 90vh; /* Limita a altura máxima da viewport */
+    border: 5px solid #fff;
+    box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); /* Sombra dourada suave */
+    transform: scale(0.8); /* Início da animação */
+    transition: transform 0.3s ease;
+}
+
+/* Animação de entrada da imagem */
+.lightbox.open #lightboxImage {
+    transform: scale(1);
+}
+
+/* Impede a rolagem da página quando o lightbox estiver aberto */
+body.no-scroll {
+    overflow: hidden;
+}
+
+/* ---------------------------------------------------- */
+/* ======== EFEITO DE CURSOR (BRILHOS DOURADOS) ======== */
+/* ---------------------------------------------------- */
+.cursor-trail-sparkle {
+    position: fixed;
+    top: 0;
+    left: 0;
+    font-size: 1.2em;
+    pointer-events: none; /* Garante que não interfira no clique ou seleção */
+    z-index: 9999;
+    color: #ffd700; /* Dourado */
+    text-shadow: 0 0 5px #ffd700; /* Brilho Dourado */
+    animation: fadeAndMove 1s ease-out forwards; /* Aplica a animação */
+    transform: translate(-50%, -50%) scale(1); /* Centraliza e inicia o tamanho */
+    opacity: 0.8;
+}
+
+@keyframes fadeAndMove {
+    to {
+        transform: translate(-50%, calc(-50% - 50px)) scale(0.2); 
+        opacity: 0;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* ======== RESPONSIVIDADE (Ajustes para Telas Menores) ======== */
+/* ---------------------------------------------------- */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+        padding-top: 10px;
+    }
+
+    nav li {
+        margin: 5px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+
+    .hero-section {
+        min-height: 50vh; /* Reduz um pouco a altura em telas pequenas */
+        /* AJUSTE: Volta para center em telas pequenas para garantir visibilidade */
+        align-items: center; 
+        padding-bottom: 20px;
+    }
+
+    .secao {
+        padding: 20px 15px;
+    }
+
+    .secao h2 {
+        font-size: 2rem;
+    }
+    
+    .historia-section {
+        padding-left: 20px;
+        border-left: none; /* Remove a linha grossa para economizar espaço */
+        /* NOVO: Garante alinhamento em telas pequenas */
+        max-width: 100%; 
+        margin: 0 0 30px;
+    }
+    
+    /* NOVO: Mantém o padding esquerdo do passo se a borda da seção for removida */
+    .historia-passo {
+        padding-left: 15px; 
+    }
+}
+/* Adicionar ao final do estilo.css */
+
+/* ---------------------------------------------------- */
+/* ======== BOTÃO DE REMOÇÃO DE COMENTÁRIO ======== */
+/* ---------------------------------------------------- */
+.comentario-item {
+    position: relative; /* Para posicionar o botão de remoção em relação ao item */
+}
+
+.remover-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.3em;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+    line-height: 1; /* Para garantir que o emoji não altere o tamanho da linha */
+}
+
+.remover-btn:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* Ajuste no Dark Mode */
+body.dark .remover-btn {
+    color: #f0f0f0; /* Garante que o emoji seja visível no dark mode */
+}
